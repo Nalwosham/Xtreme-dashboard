@@ -1,0 +1,119 @@
+<div>
+        <div style="border: 1px grey dashed; padding: 12px;">
+                <h5>Add new product</h5>
+                <form id="new-financial-product-form">  
+                <div class="row">
+                        <div class="col-md-6 form-group">
+                            <input class="form-control" id="product_name" type="text" placeholder="name of product" name="product_name" required> 
+                            <input class="form-control" id="price" type="number" placeholder="price" name="price" required>
+                            <input class="form-control" id="quantity" type="number" placeholder="Quantity" name="quantity" required> 
+                            <button class="form-control btn btn-secondary" type="submit">Add Product</button>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <textarea 
+                                class="form-control"
+                                id="specifications"
+                                name="specifications"
+                                rows="8"
+                                placeholder="Enter detailed specifications here..."
+                                style="
+                                    width: 100%;
+                                    min-height: 220px;
+                                    padding: 15px;
+                                    border-radius: 12px;
+                                    font-size: 15px;
+                                    resize: vertical;
+                                    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+                                    transition: all 0.3s ease;
+                                    background-color: #f9fbff;
+                                "
+                            ></textarea> 
+                        </div>
+                </div> 
+                </form>
+                <span id="product-error-msg"></span>
+        </div>
+
+        <div>
+                <br><h5>Products List</h5>
+                <table class="table table-striped" id="financialproductsTable">
+                        <thead>
+                                <tr>
+                                        <th>No.</th>
+                                        <th>Product Name</th>
+                                        <th>Quantity</th>
+                                        <th>Price</th>
+                                        <th>Specification</th>
+                                        <th>Date Added</th>
+                                        
+                                        <th>Options</th>
+                                </tr>
+                        </thead>
+                        <tbody id="user-body"></tbody>
+                </table>
+        </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#financialproductsTable').DataTable();
+    });
+</script>
+
+<script type="text/javascript">
+
+    fetchproducts();
+
+    function renderproduct(doc, i) {
+        var tr = $("<tr></tr>").attr('data-id', doc.id);
+        var num = $("<td></td>").text(i + 1);
+        var name = $("<td></td>").text(doc.name);
+        var quantity = $("<td></td>").text(doc.quantity);
+        var price = $("<td></td>").text(doc.price);
+        var date = $("<td></td>").text(doc.date);
+        var specifications = $("<td></td>").text(doc.specifications);
+        var options = $("<td></td>");
+
+        var productData = JSON.stringify(doc);
+
+        options.append("<button data-toggle='modal' data-target='#edit-product-details-modal' class='btn btn-sm btn-success' href='#' data-bundle='" + productData + "' data-id='" + doc.id + "'>Edit</button> ");
+        options.append("<button data-toggle='modal' data-target='#delete-products-modal' class='btn btn-sm btn-danger' href='#' data-bundle='" + productData + "' data-id='" + doc.id + "'>Delete</button> ");
+
+
+        tr.append(num, name, quantity, price, specifications,date, options);
+        $("#user-body").append(tr);
+    }
+
+    async function fetchproducts() {
+        var post = $.post('scripts/fetch_products.php');
+        post.done(function (data) {
+            var response = jQuery.parseJSON(data);
+            for (var i = 0; i < response.length; i++) {
+                renderproduct(response[i], i);
+            }
+        });
+    }
+
+    $('#new-financial-product-form').submit(function (event) {
+        event.preventDefault();
+
+        $('#product-error-msg').empty().append("<div style='text-align:center' class='alert alert-secondary' role='alert'>Loading...</div>");
+
+        var post = $.post('scripts/add_product.php', $('#new-financial-product-form').serializeArray());
+
+        post.done(function (data) {
+            var response = parseInt(data);
+            if (response === 1) {
+                $('#new-financial-product-form')[0].reset();
+                $("#user-body").empty();
+                fetchproducts();
+                $('#product-error-msg').empty().append("<div style='text-align:center' class='alert alert-success' role='alert'>Product successfully saved!</div>");
+                $('.alert-success').fadeOut(7000, function () {});
+            } else {
+               
+                $('#product-error-msg').empty().append("<div style='text-align:center' class='alert alert-danger' role='alert'>Failed to save product. Please try again.</div>");
+            }
+        });
+    });
+
+</script>

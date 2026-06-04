@@ -1,0 +1,126 @@
+<div>
+        
+        <div style="border: 1px grey dashed; padding: 12px;">
+                <h5>Add New expense</h5>
+                <form id="add-new-expense-form">  
+                <div class="row">
+                        <div class="col-md-6 form-group">
+                            <input class="form-control" id="expenses_item" type="text" placeholder="Item" name="expenses_item" required> 
+                            <input class="form-control" id="expenses_quantity" type="text" placeholder="Quantity" name="expenses_quantity" required>
+
+                            <input class="form-control" id="expenses_amount" type="text" placeholder="Amount" name="expenses_amount" required> 
+                            <!-- <input class="form-control" id="contact" type="text" placeholder="contact" name="contact" required> -->
+
+                        </div>
+                        <div class="col-md-6 form-group">
+
+                            <button class="form-control btn btn-secondary" type="submit">Add expense</button>
+                            
+                        </div>
+                </div> 
+                </form>
+
+        <span id="expense-error-msg"></span>
+        </div>
+
+        <div>
+                <br><h5>expenses List</h5>
+                <table class="table table-striped">
+                        <thead>
+                                <tr>
+                                        <th>No.</th>
+                                        <th>Item</th>
+                                        <th>Quantity</th>
+                                        <!-- <th>Username</th> -->
+                                        <th>Amount</th>
+                                        <!-- <th>District</th>
+                                        <th>Status </th> -->
+                                        <th>Date Added</th>
+                                        <th>Options</th>
+                                </tr>
+                        </thead>
+                        <tbody id="user-body">
+
+                        </tbody>
+                </table>
+                <!-- <div id='loader' style="vertical-align:middle; text-align:center"><img src="./images/loading.gif"/></div> -->
+        </div>
+</div>
+
+<!-- <script src="https://www.gstatic.com/firebasejs/8.5.0/firebase-storage.js"></script> -->
+
+<script type="text/javascript">
+
+
+fetchexpenses();
+
+
+  // Create user and render
+  function renderexpense(doc, i){
+
+    var tr = $("<tr></tr>").attr('data-id', doc.id);
+    var num = $("<td></td>").text(i+1);
+    var item = $("<td></td>").text(doc.item);
+    var quantity = $("<td></td>").text(doc.quantity);
+    var amount = $("<td></td>").text(doc.amount);
+    var date = $("<td></td>").text(doc.date);
+    var options = $("<td></td>");
+
+    var expenseData = JSON.stringify(doc);
+
+    
+    
+    options.append("<button data-toggle='modal' data-target='#edit-expense-details-modal' class='btn btn-sm btn-success' href='#' data-bundle='"+expenseData+"' data-id='"+doc.id+"'>Edit</button> ");
+
+    options.append("<button data-toggle='modal' data-target='#delete-expenses-modal' class='btn btn-sm btn-danger' href='#' data-bundle='" + expenseData + "' data-id='" + doc.id + "'>Delete</button> ");
+
+   
+    tr.append(num, item, quantity, amount,date, options);
+
+    $("#user-body").append(tr);
+
+  }
+
+async function fetchexpenses() {
+    var post = $.post('scripts/fetch_expenses.php');
+
+    post.done(function(data){
+        console.log(data);
+        var response = jQuery.parseJSON(data);
+        console.log(response);
+
+        for (var i = 0; i < response.length; i++) {
+            console.log(i); 
+            renderexpense(response[i], i);
+        }
+    });
+}
+
+
+// Saving data
+$('#add-new-expense-form').submit(function( event ) {
+    event.preventDefault();
+
+// Display a message to show that saving data is in progress
+    $('#expense-error-msg').append("<div style='text-align:center' class='alert alert-secondary' role='alert'> Loading... </div>");
+    var post = $.post('scripts/add_expense.php',$('#add-new-expense-form').serializeArray());
+
+    post.done(function(data){
+        console.log(data);
+        var response = data;
+        $('#add-new-expense-form')[0].reset();
+        $("#user-body").empty();
+        fetchexpenses();
+
+        // Display a message to show that saving data has been successful
+      $('#expense-error-msg').empty().append("<div style='text-align:center' class='alert alert-success' role='alert'> expense successfully saved!</div>");
+      $('.alert-success').fadeOut(7000 , function() {});
+
+    });
+});
+
+
+     
+
+</script>
+

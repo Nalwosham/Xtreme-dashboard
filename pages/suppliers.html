@@ -1,0 +1,130 @@
+<div>
+        
+        <div style="border: 1px grey dashed; padding: 12px;">
+                <h5>Add New supplier</h5>
+                <form id="add-new-supplier-form">  
+                <div class="row">
+                        <div class="col-md-6 form-group">
+                            <input class="form-control" id="supplier_name" type="text" placeholder="Name" name="supplier_name" required> 
+                            <input class="form-control" id="supplier_item" type="text" placeholder="Item" name="supplier_item" required> 
+                            <input class="form-control" id="supplier_quantity" type="number" placeholder="Quantity" name="supplier_quantity" required>
+
+                           
+                        </div>
+
+                        <div class="col-md-6 form-group">
+                             <input class="form-control" id="supplier_amount" type="number" placeholder="Amount" name="supplier_amount" required> 
+                            <input class="form-control" id="supplier_tel" type="text" placeholder="Telephone" name="supplier_tel" required>
+
+                            <button class="form-control btn btn-secondary" type="submit">Add supplier</button>
+                            
+                        </div>
+                </div> 
+                </form>
+
+        <span id="supplier-error-msg"></span>
+        </div>
+
+        <div>
+                <br><h5>Supplier's List</h5>
+                <table class="table table-striped">
+                        <thead>
+                                <tr>
+                                        <th>No.</th>
+                                        <th>Name</th>
+                                        <th>Item</th>
+                                        <th>Quantity</th>
+                                        
+                                        <th>Amount</th>
+                                        <!-- <th>District</th> -->
+                                        <th>Contact </th> 
+                                        <th>Date Added</th>
+                                        <th>Options</th>
+                                </tr>
+                        </thead>
+                        <tbody id="user-body">
+
+                        </tbody>
+                </table>
+                <!-- <div id='loader' style="vertical-align:middle; text-align:center"><img src="./images/loading.gif"/></div> -->
+        </div>
+</div>
+
+<!-- <script src="https://www.gstatic.com/firebasejs/8.5.0/firebase-storage.js"></script> -->
+
+<script type="text/javascript">
+
+
+fetchsupplier();
+
+
+  // Create user and render
+  function rendersupplier(doc, i){
+
+    var tr = $("<tr></tr>").attr('data-id', doc.id);
+    var num = $("<td></td>").text(i+1);
+    var name = $("<td></td>").text(doc.name);
+    var item = $("<td></td>").text(doc.item);
+    var quantity = $("<td></td>").text(doc.quantity);
+    var amount = $("<td></td>").text(doc.amount);
+    var contact = $("<td></td>").text(doc.tel);
+    var date = $("<td></td>").text(doc.date);
+    var options = $("<td></td>");
+
+    var supplierData = JSON.stringify(doc);
+
+    
+    
+    options.append("<button data-toggle='modal' data-target='#edit-supplier-details-modal' class='btn btn-sm btn-success' href='#' data-bundle='" + supplierData + "' data-id='" + doc.id + "'>Edit</button> ");
+
+    options.append("<button data-toggle='modal' data-target='#delete-suppliers-modal' class='btn btn-sm btn-danger' href='#' data-bundle='" + supplierData + "' data-id='" + doc.id + "'>Delete</button> ");
+   
+    tr.append(num,name, item, quantity, amount, contact,date, options);
+
+    $("#user-body").append(tr);
+
+  }
+
+async function fetchsupplier() {
+    var post = $.post('scripts/fetch_suppliers.php');
+
+    post.done(function(data){
+        console.log(data);
+        var response = jQuery.parseJSON(data);
+        console.log(response);
+
+        for (var i = 0; i < response.length; i++) {
+            console.log(i); 
+            rendersupplier(response[i], i);
+        }
+    });
+}
+
+
+// Saving data
+$('#add-new-supplier-form').submit(function( event ) {
+    event.preventDefault();
+
+// Display a message to show that saving data is in progress
+    $('#supplier-error-msg').append("<div style='text-align:center' class='alert alert-secondary' role='alert'> Loading... </div>");
+    var post = $.post('scripts/add_supplier.php',$('#add-new-supplier-form').serializeArray());
+
+    post.done(function(data){
+        console.log(data);
+        var response = data;
+        $('#add-new-supplier-form')[0].reset();
+        $("#user-body").empty();
+        fetchsupplier();
+
+        // Display a message to show that saving data has been successful
+      $('#supplier-error-msg').empty().append("<div style='text-align:center' class='alert alert-success' role='alert'> supplier successfully saved!</div>");
+      $('.alert-success').fadeOut(7000 , function() {});
+
+    });
+});
+
+
+     
+
+</script>
+

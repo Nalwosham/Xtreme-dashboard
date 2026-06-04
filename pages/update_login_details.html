@@ -1,0 +1,107 @@
+<div>
+
+	<!-- Page Wrapper -->
+            <div class="page-wrapper">
+                <div class="content container-fluid">
+					<div class="row">
+						<div class="col-md-6 offset-md-3">
+						
+							<!-- Page Header -->
+							<div class="page-header">
+								<div class="row">
+									<div class="col-sm-12">
+										<h3 class="page-title">Change Login Credentials</h3>
+									</div>
+								</div>
+							</div>
+							
+							<form id="update_credentials_form"> 
+								<div class="form-group">
+									<label>Username</label>
+									<input required name="username" type="text" class="form-control">
+								</div>
+								<div class="form-group">
+									<label>Contact</label>
+									<input required name="contact" type="text" class="form-control">
+								</div>
+								<div class="form-group">
+									<label>New password</label>
+									<input required name="newpassword" id="newpassword" type="password" class="form-control">
+								</div>
+								<div class="form-group">
+									<label>Confirm password</label>
+									<input required name="confirmpassword" id="confirmpassword" type="password" class="form-control">
+								</div>
+								<div class="submit-section">
+									<button type="submit" class="btn btn-primary submit-btn">Update </button>
+								</div>
+							</form>
+
+							<span id="credentials-error-msg"></span>
+						</div>
+					</div>
+				</div>
+				<!-- /Page Content -->
+				
+			</div>
+			<!-- /Page Wrapper -->
+
+			</div>
+
+
+			<script type="text/javascript">
+
+			 // Update Agent Credentials and render
+
+			// Saving data
+				$('#update_credentials_form').submit(function( event ) {
+					 event.preventDefault();
+					 
+					 	var newpassword =  $('#newpassword').val();
+						var confirmpassword =  $('#confirmpassword').val();
+
+
+					  // Display a message to show that saving data is in progress
+					  $('#credentials-error-msg').append("<div style='text-align:center' class='alert alert-secondary' role='alert'> Loading... </div>");
+
+					  		if (newpassword == confirmpassword) {
+
+					  			var post = $.post('scripts/update_agent_login_credentials.php',$('#update_credentials_form').serializeArray());
+
+					  			post.done(function(data){
+									console.log(data);
+									var response = data;
+									$('#update_credentials_form')[0].reset();
+
+								// Display a message to show that saving data has been successful
+								 $('#credentials-error-msg').empty().append("<div style='text-align:center' class='alert alert-success' role='alert'> Updated!</div>");
+								 $('.alert-success').fadeOut(7000 , function() {});
+
+									});
+
+					  		} else {
+
+					  			 $('#credentials-error-msg').empty().append("<div style='text-align:center' class='alert alert-success' role='alert'> Passwords do not match!</div>");
+								 $('.alert-success').fadeOut(7000 , function() {});
+
+					  			console.log('failed');
+					  		}
+
+							// var post = $.post('scripts/update_agent_login_credentials.php',$('#update_credentials_form').serializeArray());
+
+								// post.done(function(data){
+								// 	console.log(data);
+								// 	var response = data;
+								// 	$('#update_credentials_form')[0].reset();
+
+								// // Display a message to show that saving data has been successful
+								//  $('#credentials-error-msg').empty().append("<div style='text-align:center' class='alert alert-success' role='alert'> Updated!</div>");
+								//  $('.alert-success').fadeOut(7000 , function() {});
+
+								// 	});
+
+								
+
+								});
+
+			</script>

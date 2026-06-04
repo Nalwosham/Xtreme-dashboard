@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Xtreme IT | Dashboard</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link rel="icon" href="images/xtreme2.jpeg">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800,900" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://kit.fontawesome.com/58b1e829d1.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <!-- <link rel="stylesheet" href="css/bootstrap.min.css"> -->
+
+</head>
+
+<body>
+
+    <div class="wrapper d-flex align-items-stretch">
+        <nav id="sidebar">
+            <div class="custom-menu">
+                <button type="button" id="sidebarCollapse" class="btn btn-primary">
+                </button>
+            </div>
+            <div class="img bg-wrap text-center py-4" style="background-image: url(images/money_abstract.jpg);">
+                <div class="user-logo">
+                    <div class="img" style="background-image: url(images/xtreme2.jpeg);"></div>
+                    <h3><b><span id="user-role">Admin</span> Dashboard</b></h3>
+                </div>
+            </div>
+            <ul class="list-unstyled components mb-5">
+                <!-- <li class="active" id="home-tab">
+                    <a href="#"><span class="fa fa-home mr-3"></span> Home</a>
+                </li> -->
+                <li id="products-tab">
+                    <a href="#"><span class="fa fa-shopping-cart mr-3"></span> Products</a>
+                </li>
+                <li id="sales-tab">
+                    <a href="#"><span class="fa fa-money mr-3"></span> Sales</a>
+                </li>
+                <li id="expenses-tab">
+                    <a href="#"><span class="fa fa-calculator mr-3"></span> Expenses</a>
+                </li>
+                <li id="credits-tab">
+                    <a href="#"><span class="fa fa-credit-card mr-3"></span> Credits</a>
+                </li>
+                <li id="suppliers-tab">
+                    <a href="#"><span class="fa fa-truck mr-3"></span> Suppliers</a>
+                </li>
+                <li id="update-credentials-tab">
+                    <a href="#"><span class="fa fa-key mr-3"></span> Update Login Credentials</a>
+                </li>
+                <li id="signout-tab">
+                    <a href="#"><span class="fa fa-sign-out mr-3"></span>Sign Out</a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Page Content  -->
+        <div id="content" class="p-4 p-md-5 pt-5">
+            <!-- <h2 class="mb-4">Dashboard!</h2> -->
+            <!-- <p>The objective is to Increase sustainable production, productivity and value addition in key growth opportunities, Increase the stock and quality of strategic infrastructure to accelerate the country's competitiveness, Enhance human capital development, and Strengthen mechanisms for quality, effective and efficient service delivery.</p>
+            <p>Countries particularly Uganda needs to bridge the communication gap between farmers, authority (public bodies) and veterinary professionals. There is always a need to use methods which let the farmer as the main beneficially be in the center of system designing such that they own the product hence solving the usability issue. That's where you come in!</p> -->
+        </div>
+    </div>
+
+    <!-- MODALS -->
+
+    <!-- Edit Credit Modal -->
+    <div class="modal fade" id="edit-credit-details-modal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Credit Information</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="page-wrapper">
+                        <div class="content container-fluid">
+                            <div class="profile-basic9">
+                                <form id="edit-financial-credit-form">
+                                    <input type="hidden" id="edit-credit-id" name="credit_id">
+                                    <div class="row">
+                                        <div class="col-md-6 form-group">
+                                            <input class="form-control" id="edit-credit-name" type="text" placeholder="Name" name="credits_name" required>
+                                            <input class="form-control" id="edit-credit-item" type="text" placeholder="Item" name="credits_item" required>
+                                            <input class="form-control" id="edit-credit-quantity" type="number" placeholder="Quantity" name="credits_quantity" required>
+                                        </div>
+                                        <div class="col-md-6 form-group">
+                                            <input class="form-control" id="edit-credit-amount" type="number" placeholder="Amount" name="credits_amount" required>
+                                            <input class="form-control" id="edit-credit-tel" type="text" placeholder="Telephone" name="credits_tel" required>
+                                            <button class="form-control btn btn-secondary" type="submit">Update Credit</button>
+                                        </div>
+                                    </div>
+                                </form>
+                                <span id="edit-credits-error-msg"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Credit Modal -->
+    <div class="modal fade" id="delete-credits-modal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Delete Credit Record</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="delete-credit-id">
+                    <p>Are you sure you want to delete <b id="delete-credit-name-target">this credit record</b>?
+                        Please note that this action cannot be undone!</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" id="confirm-credit-delete-btn">Delete</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--PRODUCTS -->
+    <!-- Delete Product Modal -->
+    <div class="modal fade" id="delete-products-modal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalCenterTitle">Delete This Product</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="delete-product-id">
+                    <p id="output">Are you sure you want to delete <b id="delete-product-name-target">this product</b>?
+                        Please note that this action cannot be undone!</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" id="confirm-delete-btn">Delete</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Product Modal -->
+    <div class="modal fade" id="edit-product-details-modal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Product Information</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="page-wrapper">
+                        <div class="content container-fluid">
+                            <div class="tab-content">
+                                <div class="pro-overview tab-pane fade show active" id="customer_details">
+                                    <div class="card mb-0">
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <div class="profile-basic9">
+                                                        <form id="edit-financial-product-form">
+                                                            <input type="hidden" id="edit-product-id" name="product_id">
+                                                            <div class="row">
+                                                                <div class="col-md-6 form-group">
+                                                                    <input class="form-control" id="edit-product-name" type="text" placeholder="name of product" name="product_name" required>
+                                                                    <input class="form-control" id="edit-product-quantity" type="text" placeholder="Quantity" name="quantity" required>
+                                                                    <input class="form-control" id="edit-product-price" type="text" placeholder="price" name="price" required>
+                                                                </div>
+                                                                <div class="col-md-6 form-group">
+                                                                    <input class="form-control" type="text" id="edit-product-specifications" placeholder="specifications" name="specifications">
+                                                                    <button class="form-control btn btn-secondary" type="submit">Update</button>
+                                                                </div>
+                                                            </div>
+                                                        </form>
+                                                        <span id="edit-product-error-msg"></span>
+                                                        <div class="pro-edit"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ---- SALES: Delete Confirmation Modal ---- -->
+    <div class="modal fade" id="sale-details-modal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="saleModalCenterTitle">Delete This Sale Record</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+    <input type="hidden" id="delete-sale-id">
+    <p>Are you sure you want to delete <b id="delete-sale-name-target">this sale record</b>? 
+    Please note that this action cannot be undone!</p>
+    </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" id="confirm-sale-delete-btn">Delete</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ---- SALES: Edit Modal ---- -->
+    <div class="modal fade" id="edit-sale-details-modal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Sale Information</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="page-wrapper">
+                        <div class="content container-fluid">
+                            <div class="profile-basic9">
+                                <form id="edit-financial-sale-form">
+                                    <input type="hidden" id="edit-sale-id" name="sale_id">
+                                    <div class="row">
+                                        <div class="col-md-6 form-group">
+                                            <input class="form-control" id="edit-sale-item" type="text" placeholder="Item" name="sales_item" required>
+                                            <input class="form-control" id="edit-sale-quantity" type="number" placeholder="Quantity" name="sales_quantity" required>
+                                            <input class="form-control" id="edit-sale-amount" type="number" placeholder="Amount" name="sales_amount" required>
+                                        </div>
+                                        <div class="col-md-6 form-group">
+                                            <button class="form-control btn btn-secondary" type="submit">Update Sale</button>
+                                        </div>
+                                    </div>
+                                </form>
+                                <span id="edit-sale-error-msg"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- EXPENSES -->
+    <!-- Delete Expense Modal -->
+    <div class="modal fade" id="delete-expenses-modal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Delete This Expense</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="delete-expense-id">
+                    <p>Are you sure you want to delete <b id="delete-expense-item-target">this expense</b>? Please note that this action cannot be undone!</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" id="confirm-expense-delete-btn">Delete</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Expense Modal -->
+    <div class="modal fade" id="edit-expense-details-modal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Expense Information</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="page-wrapper">
+                        <div class="content container-fluid">
+                            <div class="profile-basic9">
+                                <form id="edit-financial-expense-form">
+                                    <input type="hidden" id="edit-expense-id" name="expense_id">
+                                    <div class="row">
+                                        <div class="col-md-6 form-group">
+                                            <input class="form-control" id="edit-expense-item" type="text" placeholder="Item Name" name="expenses_item" required>
+                                            <input class="form-control" id="edit-expense-quantity" type="text" placeholder="Quantity" name="expenses_quantity" required>
+                                            <input class="form-control" id="edit-expense-amount" type="text" placeholder="Amount" name="expenses_amount" required>
+                                        </div>
+                                        <div class="col-md-6 form-group">
+                                            <button class="form-control btn btn-secondary" type="submit">Update Expense</button>
+                                        </div>
+                                    </div>
+                                </form>
+                                <span id="edit-expense-error-msg"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUPPLIERS -->
+    <!-- Edit Supplier Modal -->
+    <div class="modal fade" id="edit-supplier-details-modal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Supplier Information</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="page-wrapper">
+                        <div class="content container-fluid">
+                            <div class="profile-basic9">
+                                <form id="edit-financial-supplier-form">
+                                    <input type="hidden" id="edit-supplier-id" name="supplier_id">
+                                    <div class="row">
+                                        <div class="col-md-6 form-group">
+                                            <input class="form-control" id="edit-supplier-name" type="text" placeholder="Name" name="supplier_name" required>
+                                            <input class="form-control" id="edit-supplier-item" type="text" placeholder="Item" name="supplier_item" required>
+                                            <input class="form-control" id="edit-supplier-quantity" type="number" placeholder="Quantity" name="supplier_quantity" required>
+                                        </div>
+                                        <div class="col-md-6 form-group">
+                                            <input class="form-control" id="edit-supplier-amount" type="number" placeholder="Amount" name="supplier_amount" required>
+                                            <input class="form-control" id="edit-supplier-tel" type="text" placeholder="Telephone" name="supplier_tel" required>
+                                            <button class="form-control btn btn-secondary" type="submit">Update Supplier</button>
+                                        </div>
+                                    </div>
+                                </form>
+                                <span id="edit-supplier-error-msg"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Supplier Modal -->
+    <div class="modal fade" id="delete-suppliers-modal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Delete This Supplier</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="delete-supplier-id">
+                    <p>Are you sure you want to delete <b id="delete-supplier-name-target">this supplier</b>?
+                        Please note that this action cannot be undone!</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" id="confirm-supplier-delete-btn">Delete</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="js/popper.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/moment.js"></script>
+
+    <!-- CREDITS -->
+    <!-- Edit Credit Logic -->
+    <script type="module">
+        $('#edit-credit-details-modal').on('show.bs.modal', async function(event) {
+            var button = $(event.relatedTarget);
+            var creditDoc = button.data('bundle');
+            var creditId = button.data('id');
+
+            $('#edit-credit-id').val(creditId);
+            $('#edit-credit-name').val(creditDoc.name);
+            $('#edit-credit-item').val(creditDoc.item);
+            $('#edit-credit-quantity').val(creditDoc.quantity);
+            $('#edit-credit-amount').val(creditDoc.amount);
+            $('#edit-credit-tel').val(creditDoc.tel);
+
+            $('#edit-financial-credit-form').submit(function(event) {
+                event.preventDefault();
+
+                $('#edit-credits-error-msg').append("<div style='text-align:center' class='alert alert-secondary' role='alert'> Loading... </div>");
+                var post = $.post('scripts/update_credit.php', $('#edit-financial-credit-form').serializeArray());
+
+                post.done(function(data) {
+                    $('#edit-financial-credit-form')[0].reset();
+                    $('#edit-credits-error-msg').empty().append("<div style='text-align:center' class='alert alert-success' role='alert'>credit Updated!</div>");
+                    $('#edit-credit-details-modal').modal('hide');
+
+                    $("#content").load("pages/credits.html");
+                    $('.alert-success').fadeOut(7000, function() {});
+                });
+            });
+        });
+    </script>
+
+    <!-- Delete Credit Logic -->
+    <script type="text/javascript">
+        $(document).on('click', '[data-target="#delete-credits-modal"]', function() {
+            var button = $(this);
+            var creditId = button.data('id');
+            var creditData = button.data('bundle');
+
+            $('#delete-credit-id').val(creditId);
+
+            if (typeof creditData === "string") {
+                try {
+                    creditData = JSON.parse(creditData);
+                } catch (e) {
+                    creditData = null;
+                }
+            }
+
+            if (creditData && creditData.name) {
+                $('#delete-credit-name-target').text(creditData.name + "'s credit record");
+            } else {
+                $('#delete-credit-name-target').text("this credit record");
+            }
+        });
+
+        $('#confirm-credit-delete-btn').click(function() {
+            var creditId = $('#delete-credit-id').val();
+
+            if (creditId) {
+                $.post('scripts/delete_credit.php', { id: creditId }, function(data) {
+                    var response = parseInt(data.trim());
+
+                    if (response === 1) {
+                        $('#delete-credits-modal').modal('hide');
+                        $('body').removeClass('modal-open');
+                        $('.modal-backdrop').remove();
+                        $("#content").load("pages/credits.html");
+                    } else {
+                        alert("Failed to delete credit record. Backend returned: " + data);
+                    }
+                });
+            }
+        });
+    </script>
+
+    <!-- PRODUCTS  -->
+    <!-- Delete Product Logic -->
+    <script type="text/javascript">
+        $('#delete-products-modal').on('show.bs.modal', function(event) {
+            var button = $(event.relatedTarget);
+            var productId = button.data('id');
+
+            $('#delete-product-id').val(productId);
+
+            var productData = button.data('bundle');
+
+            if (typeof productData === "string") {
+                productData = JSON.parse(productData);
+            }
+            if (productData && productData.name) {
+                $('#delete-product-name-target').text(productData.name);
+            } else {
+                $('#delete-product-name-target').text("this product");
+            }
+        });
+
+        $('#confirm-delete-btn').click(function() {
+            var productId = $('#delete-product-id').val();
+
+            if (productId) {
+                $.post('scripts/delete_product.php', { id: productId }, function(data) {
+                    var response = parseInt(data);
+
+                    if (response === 1) {
+                        $('#delete-products-modal').modal('hide');
+                        if (typeof fetchproducts === "function") {
+                            $("#user-body").empty();
+                            fetchproducts();
+                        } else {
+                            $("#content").load("pages/products.html");
+                        }
+                    } else {
+                        alert("Failed to delete product. Please try again.");
+                    }
+                });
+            }
+        });
+    </script>
+
+    <!-- Edit Product Logic -->
+    <script type="module">
+        $('#edit-product-details-modal').on('show.bs.modal', async function(event) {
+            var button = $(event.relatedTarget);
+            var productDoc = button.data('bundle');
+            var productId = button.data('id');
+
+            $('#edit-product-id').val(productId);
+            $('#edit-product-name').val(productDoc.name);
+            $('#edit-product-quantity').val(productDoc.quantity);
+            $('#edit-product-price').val(productDoc.price);
+            $('#edit-product-specifications').val(productDoc.specifications);
+
+            console.log(productDoc);
+
+            $('#edit-financial-product-form').submit(function(event) {
+                event.preventDefault();
+
+                $('#edit-product-error-msg').append("<div style='text-align:center' class='alert alert-secondary' role='alert'> Loading... </div>");
+                var post = $.post('scripts/update_product.php', $('#edit-financial-product-form').serializeArray());
+
+                post.done(function(data) {
+                    console.log(data);
+                    var response = data;
+                    $('#edit-financial-product-form')[0].reset();
+                    $('#edit-product-error-msg').empty().append("<div style='text-align:center' class='alert alert-success' role='alert'>product  Updated!</div>");
+                    $('#edit-product-details-modal').modal('hide');
+                    $("#content").load("pages/products.html");
+                    $('.alert-success').fadeOut(7000, function() {});
+                });
+            });
+        });
+    </script>
+
+    <!-- SALES  -->
+    <!-- Edit Sale Logic -->
+    <script type="module">
+        $('#edit-sale-details-modal').on('show.bs.modal', async function(event) {
+            var button = $(event.relatedTarget);
+            var saleDoc = button.data('bundle');
+            var saleId = button.data('id');
+
+            $('#edit-sale-id').val(saleId);
+            $('#edit-sale-item').val(saleDoc.item);
+            $('#edit-sale-quantity').val(saleDoc.quantity);
+            $('#edit-sale-amount').val(saleDoc.amount);
+
+            $('#edit-financial-sale-form').submit(function(event) {
+                event.preventDefault();
+
+                $('#edit-sale-error-msg').append("<div style='text-align:center' class='alert alert-secondary' role='alert'> Loading... </div>");
+                var post = $.post('scripts/update_sale.php', $('#edit-financial-sale-form').serializeArray());
+
+                post.done(function(data) {
+                    $('#edit-financial-sale-form')[0].reset();
+                    $('#edit-sale-error-msg').empty().append("<div style='text-align:center' class='alert alert-success' role='alert'>sale Updated!</div>");
+                    $('#edit-sale-details-modal').modal('hide');
+                    $("#content").load("pages/sales.html");
+                    $('.alert-success').fadeOut(7000, function() {});
+                });
+            });
+        });
+    </script>
+
+    <!-- Delete Sale Logic -->
+<script type="text/javascript">
+    $('#sale-details-modal').on('show.bs.modal', function(event) {
+        var button = $(event.relatedTarget);
+        var saleId = button.data('id');
+        $('#delete-sale-id').val(saleId);
+        var saleData = button.data('bundle');
+        
+        if (typeof saleData === "string") {
+            saleData = JSON.parse(saleData);
+        }
+        
+        if (saleData && saleData.item) {
+            $('#delete-sale-name-target').text(saleData.item);
+        } else {
+            $('#delete-sale-name-target').text("this sale record");
+        }
+    });
+
+    $('#confirm-sale-delete-btn').click(function() {
+        var saleId = $('#delete-sale-id').val();
+
+        if (saleId) {
+            $.post('scripts/delete_sale.php', { id: saleId }, function(data) {
+                var response = parseInt(data);
+
+                if (response === 1) {
+                    $('#sale-details-modal').modal('hide');
+                
+                    $('body').removeClass('modal-open');
+                    $('.modal-backdrop').remove();
+                 
+                    $("#content").load("pages/sales.html");
+                } else {
+                    alert("Failed to delete sale record. Please try again.");
+                }
+            });
+        }
+    });
+</script>
+
+    <!-- EXPENSES  -->
+    <!-- Delete Expense Logic -->
+    <script type="text/javascript">
+        $('#delete-expenses-modal').on('show.bs.modal', function(event) {
+            var button = $(event.relatedTarget);
+            var expenseId = button.data('id');
+            $('#delete-expense-id').val(expenseId);
+
+            var expenseData = button.data('bundle');
+            if (typeof expenseData === "string") {
+                expenseData = JSON.parse(expenseData);
+            }
+            if (expenseData && expenseData.item) {
+                $('#delete-expense-item-target').text(expenseData.item);
+            } else {
+                $('#delete-expense-item-target').text("this expense");
+            }
+        });
+
+        $('#confirm-expense-delete-btn').click(function() {
+            var expenseId = $('#delete-expense-id').val();
+
+            if (expenseId) {
+                $.post('scripts/delete_expense.php', { id: expenseId }, function(data) {
+                    var response = parseInt(data);
+                    if (response === 1) {
+                        $('#delete-expenses-modal').modal('hide');
+                        $("#content").load("pages/expenses.html");
+                    } else {
+                        alert("Failed to delete expense. Please try again.");
+                    }
+                });
+            }
+        });
+    </script>
+
+    <!-- Edit Expense Logic -->
+    <script type="module">
+        $('#edit-expense-details-modal').on('show.bs.modal', async function(event) {
+            var button = $(event.relatedTarget);
+            var expenseDoc = button.data('bundle');
+            var expenseId = button.data('id');
+
+            $('#edit-expense-id').val(expenseId);
+            $('#edit-expense-item').val(expenseDoc.item);
+            $('#edit-expense-quantity').val(expenseDoc.quantity);
+            $('#edit-expense-amount').val(expenseDoc.amount);
+
+            $('#edit-financial-expense-form').submit(function(event) {
+                event.preventDefault();
+
+                $('#edit-expense-error-msg').append("<div style='text-align:center' class='alert alert-secondary' role='alert'> Loading... </div>");
+                var post = $.post('scripts/update_expense.php', $('#edit-financial-expense-form').serializeArray());
+
+                post.done(function(data) {
+                    $('#edit-financial-expense-form')[0].reset();
+                    $('#edit-expense-error-msg').empty().append("<div style='text-align:center' class='alert alert-success' role='alert'>Expense Updated!</div>");
+                    $('#edit-expense-details-modal').modal('hide');
+                    $("#content").load("pages/expenses.html");
+                    $('.alert-success').fadeOut(7000, function() {});
+                });
+            });
+        });
+    </script>
+
+    <!-- SUPPLIERS -->
+    <!-- Edit Supplier Logic -->
+    <script type="module">
+        $('#edit-supplier-details-modal').on('show.bs.modal', async function(event) {
+            var button = $(event.relatedTarget);
+            var supplierDoc = button.data('bundle');
+            var supplierId = button.data('id');
+
+            $('#edit-supplier-id').val(supplierId);
+            $('#edit-supplier-name').val(supplierDoc.name);
+            $('#edit-supplier-item').val(supplierDoc.item);
+            $('#edit-supplier-quantity').val(supplierDoc.quantity);
+            $('#edit-supplier-amount').val(supplierDoc.amount);
+            $('#edit-supplier-tel').val(supplierDoc.tel);
+
+            $('#edit-financial-supplier-form').submit(function(event) {
+                event.preventDefault();
+
+                $('#edit-supplier-error-msg').append("<div style='text-align:center' class='alert alert-secondary' role='alert'> Loading... </div>");
+                var post = $.post('scripts/update_supplier.php', $('#edit-financial-supplier-form').serializeArray());
+
+                post.done(function(data) {
+                    $('#edit-financial-supplier-form')[0].reset();
+                    $('#edit-supplier-error-msg').empty().append("<div style='text-align:center' class='alert alert-success' role='alert'>supplier Updated!</div>");
+                    $('#edit-supplier-details-modal').modal('hide');
+                    $("#content").load("pages/suppliers.html");
+                    $('.alert-success').fadeOut(7000, function() {});
+                });
+            });
+        });
+    </script>
+
+    <!-- Delete Supplier Logic -->
+    <script type="text/javascript">
+        $('#delete-suppliers-modal').on('show.bs.modal', function(event) {
+            var button = $(event.relatedTarget);
+            var supplierId = button.data('id');
+            $('#delete-supplier-id').val(supplierId);
+
+            var supplierData = button.data('bundle');
+
+            if (typeof supplierData === "string") {
+                supplierData = JSON.parse(supplierData);
+            }
+
+            if (supplierData && supplierData.name) {
+                $('#delete-supplier-name-target').text(supplierData.name);
+            } else {
+                $('#delete-supplier-name-target').text("this supplier");
+            }
+        });
+
+        $('#confirm-supplier-delete-btn').click(function() {
+            var supplierId = $('#delete-supplier-id').val();
+
+            if (supplierId) {
+                $.post('scripts/delete_supplier.php', { id: supplierId }, function(data) {
+                    var response = parseInt(data);
+
+                    if (response === 1) {
+                        $('#delete-suppliers-modal').modal('hide');
+                        $("#content").load("pages/suppliers.html");
+                    } else {
+                        alert("Failed to delete supplier. Please try again.");
+                    }
+                });
+            }
+        });
+    </script>
+
+    
+    <script type="text/javascript">
+        $(document).ready(function() {
+            let role = sessionStorage.getItem("role");
+            $("#user-role").text(role);
+            console.log("Role: " + role);
+
+            $("#content").load("pages/products.html");
+
+            $("#products-tab").click(function() {
+                $("#content").load("pages/products.html");
+            });
+
+            $("#sales-tab").click(function() {
+                $("#content").load("pages/sales.html");
+            });
+
+            $("#expenses-tab").click(function() {
+                $("#content").load("pages/expenses.html");
+            });
+
+            $("#reports-tab").click(function() {
+                $("#content").load("pages/reports.html");
+            });
+
+            $("#credits-tab").click(function() {
+                $("#content").load("pages/credits.html");
+            });
+
+            $("#suppliers-tab").click(function() {
+                $("#content").load("pages/suppliers.html");
+            });
+
+            $("#update-credentials-tab").click(function() {
+                $("#content").load("pages/update_login_details.html");
+            });
+
+            function formatNumber(number) {
+                var amountToInt = parseInt(number);
+                let formattedNumber = new Intl.NumberFormat().format(amountToInt);
+                return formattedNumber;
+            }
+        });
+    </script>
+
+    <script type="module">
+        $("#signout-tab").click(function(e) {
+            e.preventDefault();
+
+            var $btn = $(this);
+            var originalHtml = $btn.html();
+
+            $btn.html('<span class="fa fa-spinner fa-spin mr-3"></span> Signing Out...');
+
+            $.post('scripts/logout.php', function(data) {
+                var response = parseInt(data);
+
+                if (response === 1) {
+                    sessionStorage.clear();
+                    console.log('Signed out successfully');
+                    window.location.replace('index.html');
+                } else {
+                    $btn.html(originalHtml);
+                    alert("Failed to securely log out. Please try again.");
+                }
+            }).fail(function() {
+                $btn.html(originalHtml);
+                alert("Network error. Could not logout.");
+            });
+        });
+    </script>
+
+</body>
+
+</html>

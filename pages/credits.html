@@ -1,0 +1,92 @@
+<div>
+        <div style="border: 1px grey dashed; padding: 12px;">
+                <h5>Add New Credits</h5>
+                <form id="add-new-credits-form">  
+                <div class="row">
+                        <div class="col-md-6 form-group">
+                            <input class="form-control" id="credits_name" type="text" placeholder="Name" name="credits_name" required> 
+                            <input class="form-control" id="credits_item" type="text" placeholder="Item" name="credits_item" required> 
+                            <input class="form-control" id="credits_quantity" type="number" placeholder="Quantity" name="credits_quantity" required>
+                        </div>
+                        <div class="col-md-6 form-group">
+                             <input class="form-control" id="credits_amount" type="number" placeholder="Amount" name="credits_amount" required> 
+                            <input class="form-control" id="credits_tel" type="text" placeholder="Telephone" name="credits_tel" required>
+                            <button class="form-control btn btn-secondary" type="submit">Add credit</button>
+                        </div>
+                </div> 
+                </form>
+        <span id="credits-error-msg"></span>
+        </div>
+
+        <div>
+                <br><h5>Credits List</h5>
+                <table class="table table-striped">
+                        <thead>
+                                <tr>
+                                        <th>No.</th>
+                                        <th>Name</th>
+                                        <th>Item</th>
+                                        <th>Quantity</th>
+                                        <th>Amount</th>
+                                        <th>Telephone</th>
+                                        <th>Date Added</th>
+                                        <th>Options</th>
+                                </tr>
+                        </thead>
+                        <tbody id="user-body"></tbody>
+                </table>
+        </div>
+</div>
+
+<script type="text/javascript">
+    fetchcredits();
+
+    function rendercredits(doc, i) {
+        var tr = $("<tr></tr>").attr('data-id', doc.id);
+        var num = $("<td></td>").text(i + 1);
+        var name = $("<td></td>").text(doc.name);
+        var item = $("<td></td>").text(doc.item);
+        var quantity = $("<td></td>").text(doc.quantity);
+        var amount = $("<td></td>").text(doc.amount);
+        var contact = $("<td></td>").text(doc.tel);
+        var date = $("<td></td>").text(doc.date);
+        var options = $("<td></td>");
+
+        var creditsData = JSON.stringify(doc);
+
+        options.append("<button data-toggle='modal' data-target='#edit-credit-details-modal' class='btn btn-sm btn-success' href='#' data-bundle='" + creditsData + "' data-id='" + doc.id + "'>Edit</button> ");
+        options.append("<button data-toggle='modal' data-target='#delete-credits-modal' class='btn btn-sm btn-danger' href='#' data-bundle='" + creditsData + "' data-id='" + doc.id + "'>Delete</button> ");
+
+        tr.append(num, name, item, quantity, amount, contact,date, options);
+        $("#user-body").append(tr);
+    }
+
+    async function fetchcredits() {
+        var post = $.post('scripts/fetch_credits.php');
+        post.done(function(data){
+            var response = jQuery.parseJSON(data);
+            for (var i = 0; i < response.length; i++) {
+                rendercredits(response[i], i);
+            }
+        });
+    }
+
+    $('#add-new-credits-form').submit(function( event ) {
+        event.preventDefault();
+        $('#credits-error-msg').empty().append("<div style='text-align:center' class='alert alert-secondary' role='alert'> Loading... </div>");
+        var post = $.post('scripts/add_credit.php', $('#add-new-credits-form').serializeArray());
+
+        post.done(function(data){
+            var response = parseInt(data);
+            if (response === 1) {
+                $('#add-new-credits-form')[0].reset();
+                $("#user-body").empty();
+                fetchcredits();
+                $('#credits-error-msg').empty().append("<div style='text-align:center' class='alert alert-success' role='alert'>Credit successfully saved!</div>");
+                $('.alert-success').fadeOut(7000 , function() {});
+            } else {
+                $('#credits-error-msg').empty().append("<div style='text-align:center' class='alert alert-danger' role='alert'>Failed to save credit.</div>");
+            }
+        });
+    });
+</script>
